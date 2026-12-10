@@ -1,5 +1,8 @@
 {
   "name": "Taceward",
   "url": "https://taceward.com",
-  "email": "hello@taceward.com"
+  "email": "hello@taceward.com",
+  "legalEntity": "",
+  "legalAddress": "",
+  "governingLaw": ""
 }

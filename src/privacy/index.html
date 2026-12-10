@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Privacy policy — {{NAME}}</title>
+  <meta name="description" content="What {{NAME}} collects, what stays on your Mac, and your rights.">
+  <meta name="color-scheme" content="light dark">
+  <!--if:url-->
+  <link rel="canonical" href="{{URL}}/privacy/">
+  <!--/if:url-->
+  <link rel="icon" href="/favicon.svg?v=2" type="image/svg+xml">
+  <link rel="icon" href="/favicon-32.png?v=2" type="image/png" sizes="32x32">
+  <link rel="icon" href="/favicon.ico?v=2" sizes="48x48">
+  <link rel="stylesheet" href="/styles.css">
+  <link rel="stylesheet" href="/security.css">
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+
+  <header class="nav" id="nav">
+    <nav class="nav__inner" aria-label="Primary">
+      <a class="nav__brand" href="/" aria-label="{{NAME}} home">
+        <img src="/assets/mark.svg" alt="" width="20" height="20">
+        <span>{{NAME}}</span>
+      </a>
+      <ul class="nav__links" id="navLinks">
+        <li><a href="/#how">How it works</a></li>
+        <li><a href="/#security">Security</a></li>
+        <li><a href="/security/">Security brief</a></li>
+        <li><a href="/#enterprise">Enterprise</a></li>
+        <li><a href="/faq/">FAQ</a></li>
+      </ul>
+      <a class="btn btn--small" href="mailto:{{EMAIL}}?subject={{NAME_URL}}%20access%20request">Request access</a>
+      <button class="nav__toggle" id="navToggle" aria-label="Menu" aria-expanded="false" aria-controls="navLinks">
+        <span></span><span></span>
+      </button>
+    </nav>
+  </header>
+
+  <main id="main">
+    <header class="page-hero">
+      <div class="container narrow center">
+        <h1 class="headline">Privacy policy</h1>
+        <p class="lede lede--muted">Last updated 10 December 2026.</p>
+      </div>
+    </header>
+    <div class="container narrow prose faq-page">
+      <section>
+        <h2>Who we are</h2>
+        <p>{{NAME}} is provided by {{LEGAL_ENTITY}}, {{LEGAL_ADDRESS}}. Questions and requests go to <a class="link-inline" href="mailto:{{EMAIL}}">{{EMAIL}}</a>.</p>
+      </section>
+      <section>
+        <h2>What stays on your Mac</h2>
+        <p>Meeting audio, transcripts and memos are processed on your Mac. We do not receive them.</p>
+        <p>Audio and transcript text are held in memory and overwritten when you approve the memo or the review timer ends. Memos you keep or export are files under your control.</p>
+        <p>To label who spoke, the app computes numerical voice features for the remote speakers. They are held in memory for that session only, are not saved or sent anywhere, and are not used to recognise anyone in a later meeting. Some laws treat such features as biometric data, so tell participants before you record.</p>
+      </section>
+      <section>
+        <h2>What the control plane receives</h2>
+        <p>If your organisation uses our control plane, it stores: work email addresses and display names; each Mac’s hardware identifier and public keys; organisation settings and workspace code names; encrypted glossaries we cannot read; signed session receipts (times, model hashes, shred and network results); administrator accounts; and an administrator audit log, including IP addresses.</p>
+        <p>We use it only to run the service, keep it secure and give your organisation its compliance records. For this data your organisation is the controller and we act on its instructions.</p>
+      </section>
+      <section>
+        <h2>This website and email</h2>
+        <p>This site sets no cookies and runs no analytics. Our hosting provider processes IP addresses and request logs to serve and protect it. If you email us, we keep the message to answer you.</p>
+      </section>
+      <section>
+        <h2>Sharing</h2>
+        <p>We do not sell personal data or use it for advertising or model training. We share it only with the infrastructure providers that host the service for us, and where the law requires it.</p>
+      </section>
+      <section>
+        <h2>Retention</h2>
+        <p>Account and device records are kept while your organisation is a customer. Audit log entries and receipts are tamper-evident records and are kept for the life of the contract. On termination your organisation can ask for an export and then deletion.</p>
+      </section>
+      <section>
+        <h2>Your rights</h2>
+        <p>Depending on where you live (for example the EU, UK, California or India) you may ask to see, correct, export or delete your personal data, or object to its use. If your employer gave you the app, ask them first; we help them answer. You may also complain to your data protection authority.</p>
+      </section>
+    </div>
+  </main>
+
+  <footer class="footer">
+    <div class="container">
+      <p class="footnote">Zero-egress applies to meeting audio, transcripts, and generated memos processed by the {{NAME}} macOS client. The {{NAME}} control plane receives account, policy, and attestation metadata only. Attestation receipts demonstrate that no inference traffic left the device during a session; they do not replace your organization’s own legal and compliance review. Mac and Apple silicon are trademarks of Apple Inc. {{NAME}} is not affiliated with or endorsed by Apple.</p>
+      <div class="footer__row">
+        <span>© 2026 {{NAME}}. All rights reserved.</span>
+        <a href="/security/">Security brief</a>
+        <!--if:legal-->
+        <a href="/privacy/">Privacy</a>
+        <a href="/terms/">Terms</a>
+        <!--/if:legal-->
+        <span class="footer__brand"><img src="/assets/mark.svg" alt="" width="16" height="16"> Zero Egress. Zero Exceptions.</span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="/main.js" defer></script>
+</body>
+</html>

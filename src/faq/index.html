@@ -102,7 +102,7 @@
         <h2 class="faq-group" id="g-deploy">Deployment and compatibility</h2>
         <div class="faq">
           <details><summary>Which Macs are supported?</summary><p>Any Mac with Apple silicon (M1 or later) running macOS 14.2 or newer. 8 GB of unified memory is the minimum and 16 GB is recommended. {{NAME}} needs about 100 MB to start and about 3 GB for the full engine.</p></details>
-          <details><summary>Does {{NAME}} work with Zoom, Teams and Google Meet?</summary><p>It captures system audio, so it does not depend on a specific meeting app. Live capture against Zoom, Teams and Meet has had one live test, so run a dry run before relying on it. Remote participants currently appear as one speaker.</p></details>
+          <details><summary>Does {{NAME}} work with Zoom, Teams and Google Meet?</summary><p>It captures system audio, so it does not depend on a specific meeting app. Live capture against Zoom, Teams and Meet has had one live test, so run a dry run before relying on it. Remote participants are told apart by voice and numbered (Speaker 1, Speaker 2), not named, so check the labels in review.</p></details>
           <details><summary>Does {{NAME}} work on a firewalled network?</summary><p>Yes. Pilots install from an offline kit with models pre-staged, so there is no dependence on public model hosts. Receipts produced offline wait in an outbox and upload when the Mac can reach the control plane.</p></details>
           <details><summary>Does {{NAME}} support single sign-on and SCIM?</summary><p>The control plane accepts OpenID Connect ID tokens from Okta and Entra, and SCIM provisioning so leavers lose access automatically. SCIM syncs users, not groups, and is tested with Okta- and Entra-shaped requests rather than a live tenant. The Mac app does not yet run single sign-on, so devices enroll with a one-time link. SAML-only identity providers are not supported.</p></details>
           <details><summary>Is {{NAME}} notarized for MDM deployment?</summary><p>Not yet. Current builds are ad-hoc signed, and notarized installers for Jamf, Kandji and Intune are in progress. Updates are installed by your administrator through MDM or the offline kit.</p></details>
@@ -129,6 +129,10 @@
       <div class="footer__row">
         <span>© 2026 {{NAME}}. All rights reserved.</span>
         <a href="/security/">Security brief</a>
+        <!--if:legal-->
+        <a href="/privacy/">Privacy</a>
+        <a href="/terms/">Terms</a>
+        <!--/if:legal-->
         <span class="footer__brand"><img src="/assets/mark.svg" alt="" width="16" height="16"> Zero Egress. Zero Exceptions.</span>
       </div>
     </div>

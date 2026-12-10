@@ -12,4 +12,14 @@
     <loc>{{URL}}/faq/</loc>
     <lastmod>{{LASTMOD:faq/index.html}}</lastmod>
   </url>
+<!--if:legal-->
+  <url>
+    <loc>{{URL}}/privacy/</loc>
+    <lastmod>{{LASTMOD:privacy/index.html}}</lastmod>
+  </url>
+  <url>
+    <loc>{{URL}}/terms/</loc>
+    <lastmod>{{LASTMOD:terms/index.html}}</lastmod>
+  </url>
+<!--/if:legal-->
 </urlset>
