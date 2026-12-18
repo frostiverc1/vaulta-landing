@@ -54,10 +54,10 @@ Prerequisites: a domain, and `url` and `email` filled in `site.config.json` (use
 
 ## Security brief
 
-`src/security/index.html` (served at `/security/`, styles in `src/security.css`) is written for CISOs. Every claim on it traces to the product repo's `docs/THREAT_MODEL.md`, `docs/SBOM.md`, `docs/adr/` and `docs/PHASE0_SPIKE_RESULTS.md`. When the product changes:
+`src/security/index.html` (served at `/security/`, styles in `src/security.css`) is written for CISOs. It is deliberately high-level: mechanisms, versions and weakness detail belong in the review pack, kept in the private product repo. Every claim on it traces to the product repo's `docs/THREAT_MODEL.md`, `docs/SBOM.md`, `docs/adr/` and `docs/PHASE0_SPIKE_RESULTS.md`. When the product changes:
 
 - Update the "Last reviewed" date in the page header.
-- Move items between **Verified**, **Unit-tested** and **Open** as they are completed.
+- Drop a known limit once it is fixed.
 - Never add a claim the product docs do not support. The page lists limits on purpose.
 
 ## Notes

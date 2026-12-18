@@ -14,10 +14,9 @@ Key facts, as stated on this site:
 ## Pages
 
 - [{{NAME}} for Mac]({{URL}}/): product overview, how capture, draft and shred works, enterprise deployment, hardware requirements
-- [Security brief]({{URL}}/security/): architecture, data-flow table, what shred does and does not cover, receipt format, supply chain, known limits and open items
+- [Security brief]({{URL}}/security/): what is promised, what leaves the Mac, and known limits
 - [Frequently asked questions]({{URL}}/faq/): privacy, security, deployment and compatibility answers
 
-## Optional
+## Contact
 
-- [Security assurance report (PDF, 22 pages)]({{URL}}/security/Taceward-Security-Assurance-Report.pdf): evidence behind the security brief; free to download
 - Contact for access requests, review packs and vulnerability reports: {{EMAIL}}

@@ -62,7 +62,7 @@
       <div class="container narrow center">
         <p class="eyebrow">FAQ</p>
         <h1 class="headline">Questions about {{NAME}}, answered plainly.</h1>
-        <p class="lede lede--muted">What stays on the Mac, what doesn’t, and what we do not claim. For the full technical detail, read the <a class="link-inline" href="/security/">security brief</a>.</p>
+        <p class="lede lede--muted">What stays on the Mac, what doesn’t, and what we do not claim. For more, read the <a class="link-inline" href="/security/">security brief</a>.</p>
       </div>
     </header>
 
@@ -83,7 +83,7 @@
         <div class="faq">
           <details><summary>What happens to the transcript?</summary><p>It lives in encrypted, pinned memory only. When you approve the memo, the buffer is overwritten. If the countdown expires first, your organization’s policy decides whether the draft is shredded or kept for later review.</p></details>
           <details><summary>What triggers a shred?</summary><p>Approving the memo, the review timer expiring, the Mac going to sleep, quitting the app, losing the link to the control process, or a termination signal. The vault is zeroed and read back to confirm, and then the session process exits.</p></details>
-          <details><summary>Does shredding mean no trace of the conversation remains anywhere?</summary><p>No, and we don’t claim it. The vault and its key are zeroed and verified, and the session process is terminated so the operating system zeroes its pages. System audio services and hibernation images sit outside what the vault controls. The security brief lists every copy that exists outside the vault.</p></details>
+          <details><summary>Does shredding mean no trace of the conversation remains anywhere?</summary><p>No, and we don’t claim it. The vault and its key are zeroed and verified, and the session process is terminated so the operating system zeroes its pages. System audio services and hibernation images sit outside what the vault controls. The security review pack lists every copy that exists outside the vault.</p></details>
           <details><summary>Can I trust the numbers in the memo?</summary><p>Every figure is checked against the transcript. Any number that can’t be matched is flagged <span class="verify-inline">[VERIFY FIGURE]</span> so a human confirms it before approval.</p></details>
         </div>
       </section>
@@ -93,7 +93,7 @@
         <div class="faq">
           <details><summary>What is an attestation receipt?</summary><p>After every session, a non-exportable Secure Enclave P-256 key signs a receipt recording that no internet socket was observed, that the vault was verified zeroed, and that the session process exited. A session that crashed before reporting a shred gets an honest receipt that is never marked clean.</p></details>
           <details><summary>Which AI models does {{NAME}} use?</summary><p>Whisper for speech recognition, Silero VAD for voice activity detection, and Microsoft Phi-3.5-Mini for memo drafting. All are MIT licensed. Models are verified against a signed manifest or pre-staged by your IT team, and a full software bill of materials is part of the review pack.</p></details>
-          <details><summary>Does {{NAME}} have SOC 2 or other certifications?</summary><p>No certification or third-party assessment is claimed today. Instead, the <a href="/security/">security brief</a> states each guarantee with the evidence behind it and lists what is not done or not yet verified, and the full assurance report is a free download.</p></details>
+          <details><summary>Does {{NAME}} have SOC 2 or other certifications?</summary><p>No certification or third-party assessment is claimed today. Instead, the <a href="/security/">security brief</a> states what we promise and the known limits, and the full assurance report is available on request.</p></details>
           <details><summary>How do I report a security vulnerability?</summary><p>Email {{EMAIL}} with the subject “{{NAME}} vulnerability”.</p></details>
         </div>
       </section>
@@ -106,7 +106,7 @@
           <details><summary>Does {{NAME}} work on a firewalled network?</summary><p>Yes. Pilots install from an offline kit with models pre-staged, so there is no dependence on public model hosts. Receipts produced offline wait in an outbox and upload when the Mac can reach the control plane.</p></details>
           <details><summary>Does {{NAME}} support single sign-on and SCIM?</summary><p>The control plane accepts OpenID Connect ID tokens from Okta and Entra, and SCIM provisioning so leavers lose access automatically. SCIM syncs users, not groups, and is tested with Okta- and Entra-shaped requests rather than a live tenant. The Mac app does not yet run single sign-on, so devices enroll with a one-time link. SAML-only identity providers are not supported.</p></details>
           <details><summary>Is {{NAME}} notarized for MDM deployment?</summary><p>Not yet. Current builds are ad-hoc signed, and notarized installers for Jamf, Kandji and Intune are in progress. Updates are installed by your administrator through MDM or the offline kit.</p></details>
-          <details><summary>How do I get access?</summary><p>Request access by email at {{EMAIL}} to arrange a walkthrough with your security team, and ask for the review pack: threat model, software bill of materials, architecture decision record and deployment guide.</p></details>
+          <details><summary>How do I get access?</summary><p>Request access by email at {{EMAIL}} to arrange a walkthrough with your security team, and ask for the review pack: assurance report, threat model, software bill of materials, architecture decision record and deployment guide.</p></details>
         </div>
       </section>
     </div>

@@ -1,5 +1,5 @@
-# Everything public is open to search engines and AI crawlers. The 404 page and the report PDF
-# are excluded from the index by their own noindex signals, so they are not blocked here
+# Everything public is open to search engines and AI crawlers. The 404 page
+# is excluded from the index by its own noindex signal, so it is not blocked here
 # (a blocked URL cannot be crawled, which would hide the noindex from the crawler).
 User-agent: *
 Allow: /

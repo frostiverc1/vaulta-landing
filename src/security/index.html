@@ -4,19 +4,19 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>Security brief for CISOs — {{NAME}}</title>
-  <meta name="description" content="How {{NAME}} is built, what it guarantees, how to verify it, and what it does not cover. Architecture, data flows, shred model, attestation receipts, supply chain and known limits.">
+  <meta name="description" content="What {{NAME}} promises, what leaves the Mac, and what it does not cover.">
   <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
   <meta name="color-scheme" content="light dark">
   <meta name="theme-color" content="#000000" media="(prefers-color-scheme: dark)">
   <meta name="theme-color" content="#f5f5f7" media="(prefers-color-scheme: light)">
   <meta property="og:title" content="Security brief for CISOs — {{NAME}}">
-  <meta property="og:description" content="Architecture, data flows, attestation receipts, supply chain and known limits, stated plainly.">
+  <meta property="og:description" content="What stays on the Mac, what leaves it, and known limits, stated plainly.">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="{{NAME}}">
   <meta property="og:locale" content="en_US">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="Security brief for CISOs — {{NAME}}">
-  <meta name="twitter:description" content="Architecture, data flows, attestation receipts, supply chain and known limits, stated plainly.">
+  <meta name="twitter:description" content="What stays on the Mac, what leaves it, and known limits, stated plainly.">
   <!--if:url-->
   <link rel="canonical" href="{{URL}}/security/">
   <meta property="og:url" content="{{URL}}/security/">
@@ -60,12 +60,8 @@
       <div class="container container--wide">
         <p class="eyebrow">Security brief</p>
         <h1 class="headline">Built to be audited, not just trusted.</h1>
-        <p class="lede lede--muted">For CISOs, security architects and risk teams. This page states what {{NAME}} guarantees, how each guarantee is enforced, how you can check it, and what it does not cover.</p>
-        <p class="brief-meta">Last reviewed 19 November 2026. Reflects the current build, not the roadmap. Claims name the evidence behind them.</p>
-        <div class="legend" aria-label="Status key">
-          <span><span class="chip chip--ok">Verified</span> observed end to end on a real run</span>
-          <span><span class="chip chip--open">Open</span> not done, not yet verified, or a known limit</span>
-        </div>
+        <p class="lede lede--muted">For CISOs, security architects and risk teams. This page states what {{NAME}} promises and what it does not cover.</p>
+        <p class="brief-meta">Last reviewed 19 November 2026. Reflects the current build, not the roadmap.</p>
       </div>
     </header>
 
@@ -74,339 +70,63 @@
         <p class="toc__label">On this page</p>
         <ol>
           <li><a href="#summary">Summary</a></li>
-          <li><a href="#architecture">Architecture</a></li>
-          <li><a href="#data">Data flows</a></li>
-          <li><a href="#shred">What shred covers</a></li>
-          <li><a href="#receipt">Attestation receipt</a></li>
-          <li><a href="#supply">Supply chain</a></li>
-          <li><a href="#endpoint">Endpoint footprint</a></li>
-          <li><a href="#control-plane">Control plane</a></li>
+          <li><a href="#data">Data</a></li>
           <li><a href="#limits">Known limits</a></li>
           <li><a href="#review">Review pack</a></li>
         </ol>
       </nav>
 
       <div class="prose">
-        <!-- 1 -->
         <section id="summary">
-          <h2>The short version</h2>
-          <p>Five statements a security reviewer can test. Each is expanded below with its mechanism and its limits.</p>
+          <h2>What we promise</h2>
           <div class="points">
-            <div class="point"><b>One process touches the meeting, and it has no network.</b><p>Audio, transcripts and the memo model run in a short-lived, sandboxed session process. Its sandbox profile has no network entitlement, so the OS refuses its sockets. <span class="chip chip--ok">Verified</span></p></div>
-            <div class="point"><b>Verbatim data lives in an encrypted, pinned vault.</b><p>Per-record AES-256-GCM, with the key and data held in <code>mlock</code>ed memory. It is zeroed and read back to confirm at approval, review timeout, sleep, quit, loss of the control link, or a termination signal. All of these except a normal quit were run live with the built app. <span class="chip chip--ok">Verified</span></p></div>
-            <div class="point"><b>The process then exits.</b><p>When a process exits, the kernel zeroes its pages before reuse. That sweeps up copies the vault cannot reach. <span class="chip chip--ok">Verified</span></p></div>
-            <div class="point"><b>Every session ends with a signed receipt.</b><p>A non-exportable Secure Enclave P-256 key signs it. The backend refuses keys enrolled as software keys by default. It cannot yet prove a key is in a Secure Enclave; see <a class="link-inline" href="#limits">Known limits</a>. <span class="chip chip--ok">Verified</span></p></div>
-            <div class="point"><b>We list what is not done.</b><p>Notarization, a production model-signing key, single sign-on from the Mac app and several live-testing gaps are open. They are in <a class="link-inline" href="#limits">Known limits</a>, not buried.</p></div>
-          </div>
-        </section>
-
-        <!-- 2 -->
-        <section id="architecture">
-          <h2>Architecture: two processes, one boundary</h2>
-          <p>The client is split so that the only code that ever sees verbatim audio or text cannot reach the network, and is destroyed when its job is done.</p>
-
-          <div class="arch" role="group" aria-label="Control process and session process">
-            <div class="proc">
-              <span class="proc__tag">Long-lived · menu bar app</span>
-              <h3>Control process</h3>
-              <ul>
-                <li>Starts and kills session processes.</li>
-                <li>Owns all network traffic, policy, enrollment and receipt signing.</li>
-                <li>Stores approved memos (encrypted, one file each).</li>
-                <li><strong>Never receives audio or verbatim text.</strong> It receives the approved, sanitized memo, a shred report and model hashes.</li>
-                <li><strong>Not sandboxed.</strong> See <a class="link-inline" href="#limits">Known limits</a>.</li>
-                <li><strong>Network:</strong> HTTPS to the control plane only.</li>
-              </ul>
-            </div>
-            <div class="link-col" aria-hidden="true">
-              <svg viewBox="0 0 120 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h112M12 6l-8 6 8 6M108 6l8 6-8 6"/></svg>
-              <span><b>Framed JSON over inherited pipes</b></span>
-              <span>4 MB frame cap, version and sequence checked</span>
-            </div>
-            <div class="proc proc--session">
-              <span class="proc__tag">One per meeting · sandboxed</span>
-              <h3>Session process</h3>
-              <ul>
-                <li>Capture, voice detection, speech recognition, memo model, numeric check, and the Review window.</li>
-                <li>Holds the vault. Verbatim text never leaves this process.</li>
-                <li>Sandbox entitlements: <code>app-sandbox</code> and <code>device.audio-input</code>, plus read access to the installed model folder and write access only to a file the user picks in the export dialog. No network entitlement.</li>
-                <li>Exits about 1.5 s after reporting the shred. Shreds and exits if the control process disappears.</li>
-                <li><strong>Network: none.</strong> The OS refuses its sockets (EPERM). <span class="chip chip--ok">Verified</span></li>
-              </ul>
-            </div>
-          </div>
-
-          <div class="arch-foot">
-            <div class="dest"><b>The control plane</b>Receives enrollment, policy and signed receipts, plus user status from your identity provider if you connect it. No audio, no transcripts.</div>
-            <div class="dest"><b>Model host (optional)</b>Only if you do not pre-stage models. MDM pre-staging or the offline install kit removes this connection.</div>
-          </div>
-
-          <h3>Defence in depth on egress</h3>
-          <ul class="list">
-            <li><strong>OS sandbox.</strong> The session process has no network entitlement. We observed a sandboxed session launched by the control process get <code>EPERM</code> on connect, while the same code unsandboxed reached the internet. <span class="chip chip--ok">Verified</span></li>
-            <li><strong>Socket watchdog.</strong> Polls the session&rsquo;s descriptor table every 500 ms and records any IPv4 or IPv6 socket, loopback included. It sees sockets, not traffic: one opened and closed between samples is stopped by the sandbox but not seen. Run live in the production sandbox, it flagged a TCP socket the sandbox had refused to connect. <span class="chip chip--ok">Verified</span></li>
-            <li><strong>Build-time boundary.</strong> A test fails the build if session-side source uses a network API or depends on the networking module; it cannot inspect third-party dependencies (see <a class="link-inline" href="#supply">Supply chain</a>). A deliberate <code>URLSession</code> call planted in the session-side module failed the build, naming the file. <span class="chip chip--ok">Verified</span></li>
-          </ul>
-        </section>
-
-        <!-- 3 -->
-        <section id="data">
-          <h2>Where your data goes</h2>
-          <p>Every category of data the product touches, where it lives, and whether it leaves the Mac.</p>
-          <div class="tablewrap" role="region" aria-label="Data flow table" tabindex="0">
-            <table>
-              <thead><tr><th scope="col">Data</th><th scope="col">Where it lives</th><th scope="col">Leaves the Mac?</th></tr></thead>
-              <tbody>
-                <tr><th scope="row">Raw audio</th><td>Session process memory, sealed into the vault within milliseconds.</td><td><strong>No.</strong> The session process cannot open sockets.</td></tr>
-                <tr><th scope="row">Verbatim transcript</th><td>The vault, and the Review window inside the session process.</td><td><strong>No.</strong></td></tr>
-                <tr><th scope="row">Voice fingerprints</th><td>One per remote utterance, used only to number remote speakers. Sealed in the vault next to the transcript and shredded with it. Never stored, never compared across meetings.</td><td><strong>No.</strong></td></tr>
-                <tr><th scope="row">Approved memo</th><td>Control process. AES-256-GCM file per memo with its own key, wrapped to a Secure Enclave key that only works with Touch ID or the login password.</td><td>Only if the user exports it (Markdown or Word).</td></tr>
-                <tr><th scope="row">Signed receipt</th><td>Written to disk first, then uploaded to the control plane. Offline receipts wait in an outbox.</td><td><strong>Yes, metadata only.</strong> Session ID, device hardware UUID, workspace code name, timestamps, model hashes, verdicts.</td></tr>
-                <tr><th scope="row">Shared code names (Deal Room)</th><td>The control plane stores the workspace glossary as AES-256-GCM ciphertext, with its key wrapped separately to each member Mac. The server cannot read it.</td><td><strong>Yes, encrypted.</strong> Plain text only on member Macs.</td></tr>
-                <tr><th scope="row">Code names typed in Settings</th><td>The local settings file, readable only by the user&rsquo;s account. Not encrypted beyond FileVault, and included in Time Machine backups.</td><td>No.</td></tr>
-                <tr><th scope="row">Enrollment and policy</th><td>The control plane.</td><td>Yes. Account and policy metadata.</td></tr>
-                <tr><th scope="row">Directory status</th><td>The control plane, pushed by your identity provider over SCIM if you connect it: user name, email addresses, display name, external ID, active or not.</td><td>Not from the Mac. It comes from your identity provider.</td></tr>
-                <tr><th scope="row">Admin audit log</th><td>The control plane. Who changed what, when and from which address. Never tokens or keys.</td><td>Not from the Mac. A server-side record of admin and SCIM actions.</td></tr>
-                <tr><th scope="row">Logs</th><td>Local. Counts and timings only, never transcript text.</td><td>No.</td></tr>
-                <tr><th scope="row">Keys</th><td>Secure Enclave blobs. Useless on another Mac. The memo and glossary keys need Touch ID or the login password; the receipt key does not, so a review that auto-shreds with nobody at the Mac still gets a signed receipt.</td><td>No.</td></tr>
-              </tbody>
-            </table>
-          </div>
-          <p>Receipts carry the device hardware UUID and a workspace code name. Treat both as identifiers when you classify the control plane's data.</p>
-        </section>
-
-        <!-- 4 -->
-        <section id="shred">
-          <h2>What “shred” does and does not cover</h2>
-          <p>This is the question opposing counsel and your auditors will ask, so we answer it first. The vault’s guarantees are narrow and tested. Copies made elsewhere in the process are handled by process exit.</p>
-
-          <h3>What the vault guarantees</h3>
-          <div class="tablewrap" role="region" aria-label="Vault guarantees" tabindex="0">
-            <table>
-              <thead><tr><th scope="col">Property</th><th scope="col">Mechanism</th><th scope="col">Status</th></tr></thead>
-              <tbody>
-                <tr><th scope="row">Not written to swap or a core dump</th><td><code>mlock</code> plus a zero core-size limit, failing closed if either fails. A real sandboxed session reported its 128 MiB vault as kernel-pinned; the core-size limit and fail-closed behavior are covered by tests only.</td><td><span class="chip chip--ok">Verified</span></td></tr>
-                <tr><th scope="row">No plaintext in pinned pages</th><td>Per-record AES-256-GCM. The key lives only in a pinned page. A live memory scan of the real vault found no plaintext in any pinned region, and the key in exactly one pinned page until the shred (key search on a debug build).</td><td><span class="chip chip--ok">Verified</span></td></tr>
-                <tr><th scope="row">Ciphertext cannot be swapped or re-pointed</th><td>Segment, tag, timestamp and sequence are bound as authenticated data. Run live on the real vault, all 47 forged handles and all 130 single-byte changes were refused, and an independent AES-GCM implementation confirmed each of the four fields is authenticated. This ran in a debug build inside a test program.</td><td><span class="chip chip--ok">Verified</span></td></tr>
-                <tr><th scope="row">No nonce reuse</th><td>4 random bytes plus a 64-bit counter, per vault, and the counter is used up before anything is sealed. A live check of 1,131,072 stored records found no repeated nonce, and over a million concurrent attempts, most of them refused, left every nonce unique. A refused append could once pass its nonce to the next record; we found and fixed that on 14 November.</td><td><span class="chip chip--ok">Verified</span></td></tr>
-                <tr><th scope="row">Shred zeroes key and data, then verifies</th><td>Key first, then <code>memset_s</code>, then a read-back, then unlock. Every real run so far (approval, review timeout, sleep, signals) read the vault back as zero. The order of steps is covered by tests.</td><td><span class="chip chip--ok">Verified</span></td></tr>
-                <tr><th scope="row">Safe under concurrent writers</th><td>One lock serializes writes and shred. Run live on the real vault, 12 writers and 4 readers made over 270,000 appends with no repeated or missing sequence number and no corrupted record, and 450 shred-during-write trials left no late writes or leftover bytes. ThreadSanitizer reported no data race.</td><td><span class="chip chip--ok">Verified</span></td></tr>
-                <tr><th scope="row">Timeout, sleep, power-off and abort all shred</th><td>Only an explicit approval records <code>human_attorney_reviewed</code>, and the timer is monotonic, so changing the system clock does not extend it. Review timeout and a forced sleep were run live with the built app; power-off has not been.</td><td><span class="chip chip--ok">Verified</span></td></tr>
-                <tr><th scope="row">Termination signals shred first</th><td><code>SIGTERM</code>, <code>SIGINT</code>, <code>SIGHUP</code> and <code>SIGQUIT</code> zero and verify the vault, report the result, then exit. Run live during capture and during review. <code>SIGKILL</code> cannot be caught by any process: the kernel still zeroes the pages, and the receipt says the shred was not verified.</td><td><span class="chip chip--ok">Verified</span></td></tr>
-                <tr><th scope="row">Killed or crashed sessions get an honest receipt</th><td>Killing the real session during capture and during review was run live; each gave a receipt that is never clean, with the exit confirmed by the OS. If the control process is killed, the session shreds and exits within 1 s, and the next launch issues an aborted receipt.</td><td><span class="chip chip--ok">Verified</span></td></tr>
-              </tbody>
-            </table>
-          </div>
-
-          <h3>Copies that exist outside the vault</h3>
-          <ul class="list">
-            <li><strong>Audio in flight.</strong> CoreAudio buffers, the resampler output and a small frame accumulator live in process memory for milliseconds before the vault seals them. Freed heap is not zeroed.</li>
-            <li><strong>Decrypted reads.</strong> CryptoKit decrypts into ordinary memory, so each decrypted record exists there until reused.</li>
-            <li><strong>Model working memory.</strong> Speech-model tensors, the memo model’s prompt and cache, and every string made from transcript text.</li>
-            <li><strong>System audio services.</strong> <code>coreaudiod</code> and the audio HAL hold buffers outside our process and outside our control.</li>
-            <li><strong>Swap and hibernation.</strong> Unpinned copies can be paged out; macOS encrypts swap by default, which limits exposure but is not &ldquo;never written&rdquo;. <code>mlock</code> does not keep pages out of a hibernation image, so a sleep hook shreds, and a forced sleep shredded and verified live. Lid-close and full hibernation are untested, so we do not claim the hook always finishes first.</li>
-          </ul>
-
-          <div class="callout">
-            <b>How the process boundary closes most of this</b>
-            <p>The first three copies live in the session process. When it exits, the kernel zeroes its pages before reuse, including copies we cannot see or enumerate. That is why the session is a separate, killed process rather than a promise to scrub every buffer.</p>
-          </div>
-
-          <div class="callout callout--claim">
-            <b>The claim we make</b>
-            <p>Raw audio and verbatim transcripts are held only in encrypted, RAM-pinned buffers. Those buffers and their key are zeroed and verified when the memo is approved, when the review timer expires, or when the Mac goes to sleep. The process that handled the meeting is then terminated.</p>
+            <div class="point"><b>The meeting stays on the Mac.</b><p>Audio, transcripts and memo drafting run in a short-lived, sandboxed process with no network access.</p></div>
+            <div class="point"><b>The transcript is shredded.</b><p>It is held only in encrypted, pinned memory. That memory is zeroed and checked when you approve the memo, when the review timer expires or when the Mac sleeps, and the process then exits.</p></div>
+            <div class="point"><b>Every session ends with a signed receipt.</b><p>It records what was observed about network use, the shred and the process exit. It never carries audio or transcript text.</p></div>
           </div>
           <div class="callout callout--warn">
             <b>The claim we do not make</b>
-            <p>“No trace of the conversation remains anywhere.” Hibernation timing is unmeasured and system audio services are outside our process, so we do not assert it, and our receipts do not either.</p>
+            <p>&ldquo;No trace of the conversation remains anywhere.&rdquo; System audio services, hibernation and temporary working copies sit outside the encrypted memory.</p>
           </div>
         </section>
 
-        <!-- 5 -->
-        <section id="receipt">
-          <h2>The attestation receipt</h2>
-          <p>After every session the control process builds a receipt, signs it with a non-exportable Secure Enclave P-256 key, and uploads it. The backend verifies the signature before counting the session.</p>
-
-          <pre class="code" aria-label="Example receipt, illustrative values"><span class="c">// illustrative values · schema 2.0</span>
-{
-  <span class="k">"receipt_version"</span>: <span class="s">"2.0"</span>,
-  <span class="k">"session_id"</span>: <span class="s">"3E5B…9C1A"</span>,
-  <span class="k">"device_hardware_uuid"</span>: <span class="s">"…"</span>,
-  <span class="k">"workspace_code_name"</span>: <span class="s">"PROJECT_X"</span>,
-  <span class="k">"capture_started_at"</span>: <span class="s">"2026-11-06T14:07:41Z"</span>,
-  <span class="k">"ram_shredded_at"</span>: <span class="s">"2026-11-06T14:22:09Z"</span>,
-  <span class="k">"asr_model_hash"</span>: <span class="s">"e4740f…"</span>,
-  <span class="k">"slm_model_hash"</span>: <span class="s">"37e644…"</span>,
-  <span class="k">"internet_sockets_observed"</span>: <span class="n">0</span>,
-  <span class="k">"egress_verdict"</span>: <span class="s">"none_observed"</span>,
-  <span class="k">"memset_zero_verified"</span>: <span class="n">true</span>,
-  <span class="k">"human_attorney_reviewed"</span>: <span class="n">true</span>,
-  <span class="k">"shred_cause"</span>: <span class="s">"approved"</span>,
-  <span class="k">"session_process_exited"</span>: <span class="n">true</span>,
-  <span class="k">"signer"</span>: <span class="s">"secure_enclave"</span>
-}</pre>
-
-          <h3>How it is signed and checked</h3>
+        <section id="data">
+          <h2>What leaves the Mac</h2>
           <ul class="list">
-            <li><strong>Signature.</strong> ECDSA P-256 over deterministic bytes: sorted keys, no whitespace, ISO-8601 UTC seconds. Formatting or key order cannot change a verdict. The receipt carries a key ID, the first 16 hex characters of the SHA-256 of the public key.</li>
-            <li><strong>“Clean” has a precise meaning.</strong> No internet socket observed, vault verified zero, <em>and</em> the OS confirmed the session process exited. A session that crashed before reporting a shred gets an honest receipt that is never clean.</li>
-            <li><strong>Backend policy.</strong> Software-signed receipts, which are development only, are refused by default. The key type is what the Mac declares when it enrolls. Verified end to end against the real backend: a valid upload was accepted, while a duplicate, a tampered body, a software key, an unknown key and a receipt for another Mac were each refused or quarantined. The signature was verified independently in Python. <span class="chip chip--ok">Verified</span></li>
+            <li><strong>Never:</strong> audio, verbatim transcripts, voice fingerprints.</li>
+            <li><strong>Only if you export it:</strong> the approved memo, which is otherwise stored encrypted.</li>
+            <li><strong>To the control plane:</strong> account and policy data, signed receipts with device and workspace identifiers, and shared code names in encrypted form.</li>
+            <li><strong>From your identity provider, if connected:</strong> user names, email addresses and status.</li>
           </ul>
-
-          <div class="callout callout--warn">
-            <b>What the receipt does not say</b>
-            <p><strong>It does not report bytes.</strong> macOS has no per-process byte counter without private API, so we record whether an internet socket ever existed. <code>memset_zero_verified</code> means the vault was verified zero, not that no copy exists anywhere; <code>human_attorney_reviewed</code> records an approval, not the quality of the review.</p>
-            <p><strong>It does not prove which build signed it.</strong> The device key is not yet bound to the app&rsquo;s code identity, so another process run by the same user could ask the Secure Enclave to sign. The key itself is non-exportable and cannot leave the Mac.</p>
-            <p><strong>It does not prove the key is in a Secure Enclave.</strong> The backend has no hardware attestation yet, so it relies on the key type the Mac declares. Someone holding an enrollment code could enroll an ordinary software key that claims to be a Secure Enclave key, and sign receipts with it.</p>
-          </div>
+          <p>Code names typed in Settings are kept on the Mac without encryption beyond FileVault.</p>
         </section>
 
-        <!-- 6 -->
-        <section id="supply">
-          <h2>Supply chain and models</h2>
-          <p>Policy: permissive licenses only (MIT, Apache-2.0, BSD, ISC, OFL), US or EU-origin model weights, and every external artifact pinned to an exact version or commit. A full software bill of materials is part of the review pack.</p>
-
-          <h3>Models</h3>
-          <div class="tablewrap" role="region" aria-label="Model inventory" tabindex="0">
-            <table>
-              <thead><tr><th scope="col">Model</th><th scope="col">Role</th><th scope="col">Publisher</th><th scope="col">License</th><th scope="col">Size</th><th scope="col">Pinned to</th></tr></thead>
-              <tbody>
-                <tr><th scope="row">Whisper base.en</th><td>Speech to text (bundled)</td><td>OpenAI, Core ML build by Argmax</td><td>MIT</td><td>147 MB</td><td><code>0f63a780</code></td></tr>
-                <tr><th scope="row">Whisper large-v3-turbo</th><td>Speech to text (default when present)</td><td>OpenAI, Core ML build by Argmax</td><td>MIT</td><td>627 MB</td><td>weight-file SHA-256</td></tr>
-                <tr><th scope="row">Silero VAD v6.0.0</th><td>Voice activity</td><td>Silero, Core ML conversion by FluidInference</td><td>MIT</td><td>0.9 MB</td><td><code>b419383c</code></td></tr>
-                <tr><th scope="row">Phi-3.5-mini-instruct, 4-bit</th><td>Memo drafting</td><td>Microsoft, MLX conversion by mlx-community</td><td>MIT</td><td>2.15 GB</td><td><code>7b2052fd</code></td></tr>
-                <tr><th scope="row">SpeechBrain ECAPA-TDNN</th><td>Telling remote speakers apart</td><td>SpeechBrain (trained on VoxCeleb), Core ML conversion by us</td><td>Apache-2.0</td><td>80 MB</td><td><code>0f99f2d0</code></td></tr>
-              </tbody>
-            </table>
-          </div>
-
-          <h3>Code dependencies that matter to a reviewer</h3>
-          <div class="tablewrap tablewrap--tight" role="region" aria-label="Dependencies" tabindex="0">
-            <table>
-              <thead><tr><th scope="col">Component</th><th scope="col">Version</th><th scope="col">License</th><th scope="col">Note</th></tr></thead>
-              <tbody>
-                <tr><th scope="row">WhisperKit</th><td>1.1.1 (exact)</td><td>MIT</td><td>Contains model-download code. See below.</td></tr>
-                <tr><th scope="row">mlx-swift-lm / mlx-swift</th><td>3.32.3 / 0.32.3</td><td>MIT</td><td>Source audited: no network code in the three libraries we link. mlx-swift contains distributed-training TCP backends we never call.</td></tr>
-                <tr><th scope="row">swift-transformers</th><td>1.4.0 (exact)</td><td>Apache-2.0</td><td>Links a Hugging Face Hub client through swift-huggingface. See below.</td></tr>
-              </tbody>
-            </table>
-          </div>
-
-          <div class="callout callout--warn">
-            <b>What we found, and what we did about it</b>
-            <p>WhisperKit and swift-transformers link Hugging Face download code that cannot be trimmed from the dependency graph. We contain it three ways: loading is told not to download and fails on a missing file, the session sandbox has no network entitlement, and a build test keeps our session code free of network APIs. Seven full runs on one Mac, all on the demo call, recorded zero internet sockets; an independent traffic monitor saw no network flows in five.</p>
-          </div>
-
-          <h3>How models reach the Mac</h3>
-          <ul class="list">
-            <li><strong>Signed manifest.</strong> Downloads are checked against an Ed25519-signed manifest with pinned keys and SHA-256, and a persisted sequence number blocks replay of an old manifest. Run live, a flipped bit, a replayed manifest, an unpinned key and an edited manifest were each refused. That run used stand-in files over plain HTTP; no production signing key exists yet. <span class="chip chip--ok">Verified</span></li>
-            <li><strong>No download at all.</strong> Models can be pre-staged by MDM, or installed from an offline kit that carries a SHA-256 list of every file.</li>
-            <li><strong>Production signing key.</strong> None has been issued yet, so none is built into the client. <span class="chip chip--open">Open</span></li>
-            <li><strong>Third-party conversions.</strong> The Silero Core ML and Phi MLX builds come from third-party repositories. We intend to reproduce both conversions from the upstream models before release, so the build does not depend on those repositories staying unchanged. <span class="chip chip--open">Open</span></li>
-            <li><strong>Pinned hashes under re-verification.</strong> Re-hashing the installed models matched our records for the speech weights, tokenizer and Phi-3.5, but the recorded tree hashes for Silero VAD and Whisper base.en could not be reproduced. The bill of materials now records the observed values and says so. We have not yet compared them with a fresh download of the upstream commits. <span class="chip chip--open">Open</span></li>
-            <li><strong>Receipt hash coverage.</strong> The model hashes in receipts cover one large weight file per model. A per-file manifest is still to do. <span class="chip chip--open">Open</span></li>
-          </ul>
-        </section>
-
-        <!-- 7 -->
-        <section id="endpoint">
-          <h2>Endpoint footprint</h2>
-          <p>What a deployment looks like to your endpoint and network teams.</p>
-          <ul class="list">
-            <li><strong>Hardware and OS.</strong> Apple silicon, macOS 14.2 or later. Intel Macs are not supported. FileVault is expected on.</li>
-            <li><strong>Permissions.</strong> Microphone and system-audio capture, requested once. No virtual audio driver, no meeting bot joining the call, and no screen-recording permission.</li>
-            <li><strong>Network.</strong> HTTPS to the control plane you configure. Enrollment links are accepted over HTTPS only and ask the user to confirm the server first. A model host only if you do not pre-stage.</li>
-            <li><strong>Preflight.</strong> A built-in check prints pass or fail for OS, hardware, Secure Enclave, models and control plane. It never touches audio.</li>
-          </ul>
-          <div class="tablewrap tablewrap--tight" role="region" aria-label="Files on disk" tabindex="0">
-            <table>
-              <caption>What is written to disk</caption>
-              <thead><tr><th scope="col">What</th><th scope="col">Where</th></tr></thead>
-              <tbody>
-                <tr><th scope="row">App</th><td><code>/Applications/{{NAME}}.app</code>, with the session process as a helper inside it</td></tr>
-                <tr><th scope="row">Models (read-only)</th><td><code>/Library/Application Support/{{NAME}}/Models</code></td></tr>
-                <tr><th scope="row">Approved memos</th><td><code>~/Library/Application Support/{{NAME}}/Memos</code>, encrypted, one file each</td></tr>
-                <tr><th scope="row">Receipts and outbox</th><td><code>~/Library/Application Support/{{NAME}}/Receipts</code> and <code>Outbox</code></td></tr>
-                <tr><th scope="row">Settings</th><td><code>~/Library/Application Support/{{NAME}}/settings.json</code>, including any code names typed in Settings, not encrypted</td></tr>
-                <tr><th scope="row">Logs</th><td><code>~/Library/Application Support/{{NAME}}/Logs</code>, counts and timings only</td></tr>
-                <tr><th scope="row">Keys</th><td><code>~/Library/Application Support/{{NAME}}/Keys</code>, Secure Enclave blobs</td></tr>
-              </tbody>
-            </table>
-          </div>
-          <p>Deleting the keys makes every stored memo permanently unreadable; that is by design, and it is your offboarding lever. A key file that is present but unusable stops the next meeting instead of being silently replaced, and an administrator re-enrolls the Mac with a new key. Run live with the built app, corrupt keys stopped the meeting and were left untouched. <span class="chip chip--ok">Verified</span></p>
-        </section>
-
-        <!-- 8 -->
-        <section id="control-plane">
-          <h2>Control plane: who can change what, and the record of it</h2>
-          <p>The control plane holds org policy, device public keys, signed receipts and the audit log. These are the controls around it.</p>
-          <ul class="list">
-            <li><strong>Leavers lose access automatically.</strong> Connect Okta or Entra over SCIM 2.0. When your identity provider deactivates or deletes someone, every Mac enrolled under their email is revoked, their unused enrollment links stop working, and they cannot enroll again until reactivated. Run live with the real Mac app and a simulated identity provider, not a live Okta or Entra tenant. <span class="chip chip--ok">Verified</span></li>
-            <li><strong>Revocation reaches shared workspaces.</strong> A revoked Mac is refused on its next request and removed from every Deal Room workspace, which is flagged for re-keying so it cannot read later glossary versions. Run live with the real Mac app and a scripted second device, the revoked device got 401 on every request and the real app re-keyed the workspace. <span class="chip chip--ok">Verified</span></li>
-            <li><strong>Every admin action is on record.</strong> Admin and SCIM changes, failed admin logins and every export are logged in the same transaction as the change, so a change is never saved without its entry. Each admin has their own key, so entries name a person. Seen live in a running console, with the chain showing as verified. <span class="chip chip--ok">Verified</span></li>
-            <li><strong>The record shows tampering.</strong> Each entry carries the hash of the one before it, and the whole chain is re-checked every time the log is read. Run live, an edited, deleted or truncated entry was reported with where the chain broke. Someone who also rewrites the chain head is not caught. <span class="chip chip--ok">Verified</span></li>
-            <li><strong>Audit exports you can check.</strong> JSON with a content digest, spreadsheet-safe CSV, or PDF with an offline-checkable Ed25519 signature and an optional PAdES signature. Each export lists model hashes and shred causes, and its signed text says what the figures do and do not prove. Run live, a changed figure failed verification; the PDF has not been opened in Acrobat. <span class="chip chip--ok">Verified</span></li>
-            <li><strong>Built for production.</strong> Migrations and the full test suite pass on PostgreSQL 16, failed-login limits hold across servers, forwarded headers are believed only from listed proxies, and the server can require HTTPS and verified database TLS. Run live, uvicorn&rsquo;s own default trusted forwarded headers from the local host, so the deployment guide now requires <code>--no-proxy-headers</code>. A successful TLS connection to a database was not shown. <span class="chip chip--ok">Verified</span></li>
-          </ul>
-          <p>Limits of these controls are listed under <a class="link-inline" href="#limits">Known limits</a>. The deployment guide in the review pack covers PostgreSQL, TLS, proxies, admin keys and the PDF certificate.</p>
-        </section>
-
-        <!-- 9 -->
         <section id="limits">
-          <h2>Known limits and open items</h2>
-          <p>We would rather you read these here than discover them in a pilot.</p>
-
-          <h3>Limits of the design</h3>
+          <h2>Known limits</h2>
           <div class="limits">
-            <div class="limit"><span class="chip chip--open">Open</span><div><b>The control process is not sandboxed.</b><p>By design it never receives audio or verbatim text, but it is long-lived and holds the network connection and the memo store.</p></div></div>
-            <div class="limit"><span class="chip chip--open">Open</span><div><b>Other processes reading our memory is out of scope for now.</b><p>Defending against it needs hardened runtime and library validation, which need a Developer ID. Debugger attach is not blocked in development builds; deny-attach is for release builds.</p></div></div>
-            <div class="limit"><span class="chip chip--open">Open</span><div><b>The receipt key is not bound to the app.</b><p>A receipt proves that this Mac&rsquo;s Secure Enclave key signed it, not that an unmodified {{NAME}} build did. Binding the key to the app needs a stable signing identity and is a separate decision. Tested on one Mac with differently built apps.</p></div></div>
-            <div class="limit"><span class="chip chip--open">Open</span><div><b>The backend cannot check that a key is in a Secure Enclave.</b><p>The key type comes from the Mac at enrollment. An enrolled user could register a software key that claims otherwise and sign receipts with it, without running {{NAME}}. Hardware key attestation is not built yet. Until it is, a receipt shows what an enrolled key signed.</p></div></div>
-            <div class="limit"><span class="chip chip--open">Open</span><div><b>Approval does not prove careful review.</b><p>The click is recorded in the receipt. It is a product control, not a technical one.</p></div></div>
-          </div>
-
-          <h3>Not done or not yet verified</h3>
-          <div class="limits">
-            <div class="limit"><span class="chip chip--open">Open</span><div><b>Signing and notarization.</b><p>Current builds are ad-hoc signed. A Mac that only runs Developer ID software will refuse them until that is done.</p></div></div>
-            <div class="limit"><span class="chip chip--open">Open</span><div><b>Single sign-on.</b><p>The control plane accepts OpenID Connect ID tokens from Okta and Entra. The Mac app does not yet run that sign-in, so devices enroll with a one-time link. SAML-only identity providers are not supported.</p></div></div>
-            <div class="limit"><span class="chip chip--open">Open</span><div><b>Live meeting capture.</b><p>Zoom, Teams and Meet capture has had one live test. Run a dry run before relying on it. Remote participants are numbered by voice, not named.</p></div></div>
-            <div class="limit"><span class="chip chip--open">Open</span><div><b>Console policy is not applied on the Mac yet.</b><p>The review timeout, consent notice and timeout behavior set in the admin console are stored, but the Mac app uses its own Settings for each of them. Set them on each Mac, through MDM or the offline kit, until the app enforces the console values.</p></div></div>
-            <div class="limit"><span class="chip chip--open">Open</span><div><b>Sleep during a call or while the memo is drafted.</b><p>The vault is shredded and verified. The session process does not report that or exit until the user ends the call or stops the meeting, and its receipt then says the shred was not verified. Sleep during review works as described above.</p></div></div>
-            <div class="limit"><span class="chip chip--open">Open</span><div><b>Screen-share cloak.</b><p>The Review window opts out of screen sharing at the window level. That is tested on a real window, but not yet against Zoom or QuickTime capture.</p></div></div>
-            <div class="limit"><span class="chip chip--open">Open</span><div><b>Key hand-off across app updates.</b><p>A Secure Enclave key created by one build was loaded and used by a different build, and by builds signed with the same or a different self-signed certificate, so enrollment should survive an update. Tested on one Mac (macOS 27.2). Not tested with a Developer ID certificate, other macOS versions or a clean Mac.</p></div></div>
-            <div class="limit"><span class="chip chip--open">Open</span><div><b>Microphone permission after an update.</b><p>With ad-hoc signing macOS asks for the microphone again after every update; a stable self-signed certificate kept the permission in our test. Gatekeeper treats a downloaded self-signed app exactly like an ad-hoc one, so first-launch behavior does not change. Pre-approval through MDM is not yet tested.</p></div></div>
-            <div class="limit"><span class="chip chip--open">Open</span><div><b>Updates.</b><p>The app has no updater today. Updates are installed by your administrator through MDM or the offline kit. A notify-only design (a signed release manifest, no silent install, never during a meeting) is proposed, and its open decisions include who holds the release key.</p></div></div>
-            <div class="limit"><span class="chip chip--open">Open</span><div><b>Certifications and third-party assessment.</b><p>None are claimed on this page.</p></div></div>
-          </div>
-
-          <h3>Control plane</h3>
-          <div class="limits">
-            <div class="limit"><span class="chip chip--open">Open</span><div><b>Identity providers, live.</b><p>SCIM is tested with Okta- and Entra-shaped requests, not yet against a live tenant. It syncs users, not groups.</p></div></div>
-            <div class="limit"><span class="chip chip--open">Open</span><div><b>Revocation cannot reach into the Mac.</b><p>A revoked Mac loses all server access, but memos already stored on it stay readable by that Mac until its keys are deleted. The same Mac can be enrolled again afterwards with a new key; we found that it could not be until 14 November and fixed it that day.</p></div></div>
-            <div class="limit"><span class="chip chip--open">Open</span><div><b>The audit chain shows tampering; it does not prevent it.</b><p>Someone with full write access to the database could rebuild the whole chain. Export the log regularly and keep its latest hash somewhere they cannot reach.</p></div></div>
-            <div class="limit"><span class="chip chip--open">Open</span><div><b>Actions taken by Macs are not in the audit log.</b><p>Device enrollments and Deal Room member changes made by a Mac are recorded in their own tables, not in the hash-chained log. Enrollments show in the console&rsquo;s device list.</p></div></div>
-            <div class="limit"><span class="chip chip--open">Open</span><div><b>Member keys for shared code names come from the server.</b><p>Macs trust the server&rsquo;s list of member keys and do not compare fingerprints. Someone who controls the control plane could add a key of their own the next time a member re-keys the workspace.</p></div></div>
-            <div class="limit"><span class="chip chip--open">Open</span><div><b>PDF signer trust.</b><p>The PAdES signature is validated with pyHanko, not yet opened in Acrobat. With a self-signed certificate, readers show it as valid once they trust that certificate. A green check by default needs an Adobe-trusted certificate, which we have not bought.</p></div></div>
-            <div class="limit"><span class="chip chip--open">Open</span><div><b>Continuous PostgreSQL testing.</b><p>The suite passes on PostgreSQL 16 locally. A CI job that runs it on every change is still to do.</p></div></div>
-            <div class="limit"><span class="chip chip--open">Open</span><div><b>Only failed credentials are rate-limited.</b><p>Successful traffic is not throttled by the server. Set a request limit at your proxy as well.</p></div></div>
+            <div class="limit"><span class="chip chip--open">Open</span><div><b>What a receipt proves.</b><p>It shows what an enrolled device key signed. It is not yet proof that an unmodified {{NAME}} build produced it, or that the key is held in hardware. It does not count bytes, and an approval does not show how carefully the memo was read.</p></div></div>
+            <div class="limit"><span class="chip chip--open">Open</span><div><b>Other software on the same Mac.</b><p>Only the process that handles the meeting is sandboxed. Defending its memory against other software already running on the Mac is out of scope for now.</p></div></div>
+            <div class="limit"><span class="chip chip--open">Open</span><div><b>Shared code names.</b><p>They are stored encrypted, but which devices may read them depends on the control plane being trustworthy.</p></div></div>
+            <div class="limit"><span class="chip chip--open">Open</span><div><b>Revocation.</b><p>A revoked Mac loses server access. Memos already stored on it stay readable there.</p></div></div>
+            <div class="limit"><span class="chip chip--open">Open</span><div><b>Sleep during a call or drafting.</b><p>The vault is shredded, but that session&rsquo;s receipt says the shred was not verified.</p></div></div>
+            <div class="limit"><span class="chip chip--open">Open</span><div><b>Live testing.</b><p>Meeting-app capture has had one live test, and identity providers have not been tested against a live tenant.</p></div></div>
+            <div class="limit"><span class="chip chip--open">Open</span><div><b>Signing and sign-on.</b><p>Builds are not yet notarized, and the Mac app does not yet run single sign-on.</p></div></div>
+            <div class="limit"><span class="chip chip--open">Open</span><div><b>Certifications.</b><p>No certification or third-party assessment is claimed.</p></div></div>
           </div>
         </section>
 
-        <!-- 10 -->
         <section id="review">
           <h2>Request the review pack</h2>
-          <p>Bring this to your security team with the evidence behind it. The full security assurance report is a free download; the rest of the pack is available on request.</p>
+          <p>The architecture, evidence and full list of open items are available to security teams on request, under NDA.</p>
           <div class="pack">
             <ul class="list">
-              <li><strong>Threat model.</strong> Assets, guarantees with their tests, copies outside the vault, and residual risk.</li>
-              <li><strong>Software bill of materials.</strong> Every dependency and model, with versions, licenses, pinned commits and hashes.</li>
-              <li><strong>Architecture decision record.</strong> The session-process isolation decision, alternatives considered, and costs.</li>
-              <li><strong>Deployment guide.</strong> PostgreSQL, TLS, trusted proxies, per-person admin keys, audit-log export, and the audit PDF certificate.</li>
-              <li><strong>A sample signed receipt</strong> from a real session, and a walkthrough of how to verify it.</li>
+              <li><strong>Security assurance report</strong> and threat model.</li>
+              <li><strong>Software bill of materials.</strong></li>
+              <li><strong>Architecture decision record</strong> and deployment guide.</li>
+              <li><strong>A sample signed receipt</strong> and how to verify it.</li>
             </ul>
             <div class="cta-row cta-row--left">
-              <a class="btn" href="Taceward-Security-Assurance-Report.pdf" target="_blank" rel="noopener" type="application/pdf">Download the full report (PDF, 22 pages)</a>
-              <a class="link" href="mailto:{{EMAIL}}?subject={{NAME_URL}}%20security%20review%20pack">Request the review pack</a>
+              <a class="btn" href="mailto:{{EMAIL}}?subject={{NAME_URL}}%20security%20review%20pack">Request the review pack</a>
               <a class="link" href="mailto:{{EMAIL}}?subject={{NAME_URL}}%20security%20question">Ask a security question</a>
             </div>
           </div>
