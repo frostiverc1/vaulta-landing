@@ -60,7 +60,7 @@
       <div class="container container--wide">
         <h1 class="headline">How {{NAME}} is built to be audited.</h1>
         <p class="lede lede--muted">For CISOs, security architects and risk teams. This page states what {{NAME}} promises and what it does not cover.</p>
-        <p class="brief-meta">Last reviewed 19 November 2026. Reflects the current build, not the roadmap.</p>
+        <p class="brief-meta">Last reviewed 17 December 2026.</p>
       </div>
     </header>
 
@@ -103,13 +103,11 @@
         <section id="limits">
           <h2>Known limits</h2>
           <div class="limits">
-            <div class="limit"><span class="chip chip--open">Open</span><div><b>What a receipt proves.</b><p>It shows what an enrolled device key signed. It is not yet proof that an unmodified {{NAME}} build produced it, or that the key is held in hardware. It does not count bytes, and an approval does not show how carefully the memo was read.</p></div></div>
-            <div class="limit"><span class="chip chip--open">Open</span><div><b>Other software on the same Mac.</b><p>Only the process that handles the meeting is sandboxed. Defending its memory against other software already running on the Mac is out of scope for now.</p></div></div>
+            <div class="limit"><span class="chip chip--open">Open</span><div><b>What a receipt proves.</b><p>It shows what an enrolled device key signed. It is not proof that an unmodified {{NAME}} build produced it, or that the key is held in hardware. It does not count bytes, and an approval does not show how carefully the memo was read.</p></div></div>
+            <div class="limit"><span class="chip chip--open">Open</span><div><b>Other software on the same Mac.</b><p>Only the process that handles the meeting is sandboxed. Defending its memory against other software already running on the Mac is out of scope.</p></div></div>
             <div class="limit"><span class="chip chip--open">Open</span><div><b>Shared code names.</b><p>They are stored encrypted, but which devices may read them depends on the control plane being trustworthy.</p></div></div>
             <div class="limit"><span class="chip chip--open">Open</span><div><b>Revocation.</b><p>A revoked Mac loses server access. Memos already stored on it stay readable there.</p></div></div>
             <div class="limit"><span class="chip chip--open">Open</span><div><b>Sleep during a call or drafting.</b><p>The vault is shredded, but that session&rsquo;s receipt says the shred was not verified.</p></div></div>
-            <div class="limit"><span class="chip chip--open">Open</span><div><b>Live testing.</b><p>Meeting-app capture has had one live test, and identity providers have not been tested against a live tenant.</p></div></div>
-            <div class="limit"><span class="chip chip--open">Open</span><div><b>Signing and sign-on.</b><p>Builds are not yet notarized, and the Mac app does not yet run single sign-on.</p></div></div>
             <div class="limit"><span class="chip chip--open">Open</span><div><b>Certifications.</b><p>No certification or third-party assessment is claimed.</p></div></div>
           </div>
         </section>

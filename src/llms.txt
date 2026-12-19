@@ -4,11 +4,11 @@
 
 Key facts, as stated on this site:
 
-- Platform: macOS 14.2 or later on Apple silicon (M1 or later); 8 GB memory minimum, 16 GB recommended.
+- Platform: macOS 14.2 or later on Apple silicon. 16 GB of memory recommended.
 - Capture is at the macOS audio-system level. No meeting bot joins the call.
-- Models: Whisper (speech recognition), Silero VAD, and Microsoft Phi-3.5-Mini (memo drafting). All MIT licensed.
+- Models: Whisper (speech recognition), Silero VAD, SpeechBrain ECAPA-TDNN (speaker labels), and Microsoft Phi-3.5-Mini (memo drafting). MIT or Apache-2.0 licenses only.
 - Every session ends with a receipt signed by a non-exportable Secure Enclave P-256 key, recording that no internet socket was observed, that the vault was verified zeroed, and that the session process exited.
-- Limits are published, not hidden: current builds are ad-hoc signed (not yet notarized), the Mac app does not yet run single sign-on, and no third-party certification (for example SOC 2) is claimed.
+- No third-party certification (for example SOC 2) is claimed.
 - {{NAME}} does not claim that no trace of a conversation remains anywhere. System audio services and hibernation are outside what the vault controls.
 
 ## Pages

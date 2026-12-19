@@ -4,19 +4,19 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>{{NAME}}: On-Device Meeting Copilot for M&A and Litigation</title>
-  <meta name="description" content="{{NAME}} is the on-device meeting copilot for M&A and litigation. Speech-to-text and memo generation run on the Apple Neural Engine. Zero bytes of client audio ever reach the cloud.">
+  <meta name="description" content="{{NAME}} is the on-device meeting copilot for M&A and litigation. Speech-to-text and memo generation run on the Mac. Client audio and transcripts never leave it.">
   <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
   <meta name="color-scheme" content="light dark">
   <meta name="theme-color" content="#09090b" media="(prefers-color-scheme: dark)">
   <meta name="theme-color" content="#fafafa" media="(prefers-color-scheme: light)">
   <meta property="og:title" content="{{NAME}} — Zero Egress. Zero Exceptions.">
-  <meta property="og:description" content="The on-device meeting copilot for M&A and litigation. 0 bytes sent to the cloud.">
+  <meta property="og:description" content="The on-device meeting copilot for M&A and litigation. Audio and transcripts never leave the Mac.">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="{{NAME}}">
   <meta property="og:locale" content="en_US">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="{{NAME}} — Zero Egress. Zero Exceptions.">
-  <meta name="twitter:description" content="The on-device meeting copilot for M&amp;A and litigation. 0 bytes sent to the cloud.">
+  <meta name="twitter:description" content="The on-device meeting copilot for M&amp;A and litigation. Audio and transcripts never leave the Mac.">
   <!--if:url-->
   <!--if:url-->
   <!--if:url-->
@@ -34,12 +34,13 @@
   <link rel="icon" href="/favicon-32.png?v=2" type="image/png" sizes="32x32">
   <link rel="icon" href="/favicon.ico?v=2" sizes="48x48">
   <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+  <link rel="preload" href="/assets/fonts/Geist-Variable.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/assets/fonts/GeistMono-Variable.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="/styles.css">
 </head>
 <body>
   <a class="skip" href="#main">Skip to content</a>
 
-  <!-- Global navigation -->
   <header class="nav" id="nav">
     <nav class="nav__inner" aria-label="Primary">
       <a class="nav__brand" href="#top" aria-label="{{NAME}} home">
@@ -50,7 +51,6 @@
         <li><a href="#how">How it works</a></li>
         <li><a href="#security">Security</a></li>
         <li><a href="#enterprise">Enterprise</a></li>
-        <li><a href="#specs">Specs</a></li>
         <li><a href="/faq/">FAQ</a></li>
       </ul>
       <a class="btn btn--small" href="#access">Request access</a>
@@ -61,248 +61,271 @@
   </header>
 
   <main id="main">
-    <!-- Hero -->
     <section class="hero" id="top">
-      <div class="container hero__copy">
-        <h1 class="display">Zero Egress.<br>Zero Exceptions.</h1>
-        <p class="lede">Meeting memos for M&amp;A and litigation, made entirely on your Mac.</p>
-        <div class="cta-row">
-          <a class="btn" href="#access">Request access</a>
-          <a class="link" href="#how">See how it works</a>
-        </div>
-      </div>
-
-      <div class="container container--wide hero__stage">
-        <!-- Interactive Review window -->
-        <div class="window" role="group" aria-label="Interactive preview of the {{NAME}} Review window">
-          <div class="window__bar">
-            <span class="window__title">Review: Project Falcon</span>
-          </div>
-          <div class="window__body" id="winBody">
-            <div class="pane pane--liability" id="liability">
-              <div class="pane__body">
-              <div class="banner" id="banner">
-                <span>Pinned in volatile RAM. Auto-shredding in <b class="mono" id="countdown">14:59</b></span>
-              </div>
-              <div class="pane__label">Verbatim transcript</div>
-              <ul class="transcript mono">
-                <li><span>00:02:14</span>We can go to forty-two point five on the earn-out, tied to FY26 EBITDA.</li>
-                <li><span>00:02:31</span>Falcon would need the escrow at ten percent, not fifteen.</li>
-                <li><span>00:03:05</span>Let’s say closing by the thirtieth of June, subject to regulatory sign-off.</li>
-                <li><span>00:03:40</span>Off the record, the board is more flexible than that number suggests.</li>
-              </ul>
-              </div>
-              <p class="pane__gone" aria-hidden="true">Transcript overwritten in memory.</p>
-            </div>
-            <div class="pane pane--asset">
-              <p class="memo__title">Project Falcon: draft call summary</p>
-              <dl class="memo">
-                <div><dt>Parties</dt><dd>Acquirer (Project Falcon), target (Project Heron)</dd></div>
-                <div><dt>Earn-out</dt><dd>$42.5M, contingent on FY26 EBITDA</dd></div>
-                <div><dt>Escrow</dt><dd>15% proposed <mark class="verify">[VERIFY FIGURE]</mark></dd></div>
-                <div><dt>Target close</dt><dd>June 30, subject to regulatory sign-off</dd></div>
-              </dl>
-              <p class="memo__note">Client names masked to deal code names. Every figure checked against the transcript before shredding.</p>
+      <div class="container">
+        <div class="hero__top">
+          <h1 class="display">Zero Egress.<br>Zero Exceptions.</h1>
+          <div class="hero__side">
+            <p class="lede">Meeting memos for M&amp;A and litigation, made entirely on your Mac.</p>
+            <div class="cta-row">
+              <a class="btn btn--primary" href="#access">Request access</a>
+              <a class="link" href="#how">See how it works</a>
             </div>
           </div>
-          <div class="window__foot">
-            <span class="foot__hint" id="footHint">Human review required before export.</span>
-            <button class="btn btn--shred" id="shredBtn" type="button">Approve Memo &amp; Shred RAM</button>
+        </div>
+
+        <div class="review" id="review" role="group" aria-label="Interactive preview of the {{NAME}} Review window, with sample content">
+          <div class="rv-top">
+            <div class="rv-ws"><span class="rv-small">Deal workspace</span><b>Project Valkyrie</b></div>
+            <div class="rv-chips">
+              <span class="chip chip--ok"><svg class="ic" viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 1.8 13 3.6v4c0 3-2.1 5.2-5 6.6-2.9-1.4-5-3.6-5-6.6v-4z"/><path d="m5.6 8 1.7 1.7 3.2-3.4"/></svg><span>No internet sockets</span></span>
+              <span class="chip" id="stateChip"><svg class="ic" viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="8" cy="9" r="5"/><path d="M8 9V6.4M6.4 1.8h3.2"/></svg><span id="stateText">Auto-shred in <span id="countdown">58:14</span></span></span>
+              <span class="rv-cloak"><svg class="ic" viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M1.8 8s2.2-4 6.2-4 6.2 4 6.2 4-2.2 4-6.2 4-6.2-4-6.2-4z"/><circle cx="8" cy="8" r="1.6"/><path d="m2.4 13.6 11.2-11.2"/></svg><span>Hidden from screen share</span></span>
+            </div>
           </div>
-          <div class="toast" id="toast" role="status" aria-live="polite">
-            <span class="toast__icon" aria-hidden="true">✓</span>
-            <div><b>Zero-Egress Attestation Receipt generated</b><span>internet_sockets_observed = 0, signed by Secure Enclave</span></div>
-            <button class="toast__replay" id="replay" type="button">Replay</button>
+          <div class="rv-banner" id="banner" hidden>
+            <svg class="ic" viewBox="0 0 16 16" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 1.6 9.6 3l2.1-.2.8 2 1.9 1-.5 2 .5 2-1.9 1-.8 2L9.6 13 8 14.4 6.4 13l-2.1.2-.8-2-1.9-1 .5-2-.5-2 1.9-1 .8-2L6.4 3z"/><path d="m5.6 8 1.7 1.7 3.2-3.4"/></svg>
+            <div>
+              <p class="rv-banner__t">Zero-egress receipt signed</p>
+              <p class="rv-banner__s"><span>Shred verified zero</span><span>0 internet sockets seen</span><span>signed by secure_enclave</span></p>
+              <p class="rv-banner__h">sha256:4a8b…e91c</p>
+            </div>
+          </div>
+          <div class="rv-body" id="winBody">
+            <div class="rv-pane rv-pane--tx" id="txPane">
+              <div class="rv-ph"><svg class="ic ic--crimson" viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="4" width="8" height="8" rx="1.4"/><path d="M6.4 1.8v2.2M9.6 1.8v2.2M6.4 12v2.2M9.6 12v2.2M1.8 6.4H4M1.8 9.6H4M12 6.4h2.2M12 9.6h2.2"/></svg><div><b>Transcript</b><span>Verbatim, held only in locked memory</span></div></div>
+              <ol class="rv-lines" id="lines">
+                <li data-line="1"><p class="rv-meta"><b>Advisor / Counsel</b><time class="measured">00:00:03</time></p><p><span class="name" data-code="Activist Fund Alpha">Halvorsen Capital Partners</span> has agreed to an earn-out of $42.5 million.</p></li>
+                <li data-line="2"><p class="rv-meta"><b>Remote Speaker 1</b><time class="measured">00:00:09</time></p><p>It is payable in 12 months, and we expect to close on March 15th.</p></li>
+                <li data-line="3"><p class="rv-meta"><b>Remote Speaker 1</b><time class="measured">00:00:21</time></p><p>The break fee stays at 3 percent of enterprise value.</p></li>
+                <li data-line="4"><p class="rv-meta"><b>Advisor / Counsel</b><time class="measured">00:00:34</time></p><p>Sarah will send the revised purchase agreement to their counsel by March 20th.</p></li>
+              </ol>
+            </div>
+            <div class="rv-pane rv-pane--memo">
+              <div class="rv-ph"><svg class="ic" viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 1.8h5l3 3v9.4H4z"/><path d="M9 1.8v3h3M6 8h4M6 10.6h4"/></svg><div><b>Deal memo</b><span>Client names replaced with code names</span></div></div>
+              <div class="rv-memo">
+                <p class="rv-priv"><svg class="ic" viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.4" y="7" width="9.2" height="6.6" rx="1.4"/><path d="M5.4 7V5.2a2.6 2.6 0 0 1 5.2 0V7"/></svg><span>Privileged &amp; confidential: prepared at direction of counsel</span></p>
+                <h3>Deal Terms &amp; Valuation</h3>
+                <ul class="rv-bullets" id="bullets">
+                  <li data-b="0" data-src="1 2"><p><i class="mark mark--warn"></i><span>[Activist Fund Alpha] agreed to a $45.2M earn-out payable in 12 months.</span></p><p class="rv-flag"><svg class="ic" viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 2.2 14.2 13H1.8z"/><path d="M8 6.6v3M8 11.3v.1"/></svg><span>Verify: $45.2M vs $42.5 million</span></p></li>
+                  <li data-b="1" data-src="3"><p><i class="mark"></i><span>Break fee remains at 3 percent of enterprise value.</span></p></li>
+                </ul>
+                <h3>Next Steps</h3>
+                <ul class="rv-bullets">
+                  <li data-b="2" data-src="4"><p><i class="mark"></i><span>Revised purchase agreement to be sent to their counsel.</span></p><p class="rv-own"><svg class="ic" viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="8" cy="5.4" r="2.6"/><path d="M3 13.6c.6-2.6 2.6-3.8 5-3.8s4.4 1.2 5 3.8"/></svg><span>Sarah</span><svg class="ic" viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2.4" y="3.4" width="11.2" height="10.2" rx="1.6"/><path d="M2.4 6.6h11.2M5.4 1.8v3M10.6 1.8v3"/></svg><span>March 20th</span></p></li>
+                </ul>
+              </div>
+            </div>
+          </div>
+          <div class="rv-bottom">
+            <p class="rv-status" id="footHint" role="status" aria-live="polite"><svg class="ic" viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 2.2 14.2 13H1.8z"/><path d="M8 6.6v3M8 11.3v.1"/></svg><span>1 figure to check against the transcript</span></p>
+            <div class="rv-actions" id="actions">
+              <button class="btn-commit" id="shredBtn" type="button" title="Command-Return">Approve memo and shred RAM</button>
+            </div>
+          </div>
+          <div class="rv-scrim" id="scrim" hidden>
+            <div class="rv-alert" role="alertdialog" aria-modal="true" aria-labelledby="alT" aria-describedby="alD">
+              <p class="rv-alert__t" id="alT">Approve with unverified figures?</p>
+              <p class="rv-alert__d" id="alD">1 figure is not supported by the transcript. After the shred the transcript cannot be consulted again.</p>
+              <button type="button" id="alBack">Go back and fix</button>
+              <button type="button" id="alGo" class="rv-alert__danger">Approve and shred anyway</button>
+            </div>
           </div>
         </div>
-        <p class="caption">Try it: approve the memo and watch the transcript disappear.</p>
+        <p class="rv-note">Sample meeting. Select a line to see where a memo point came from.</p>
       </div>
     </section>
 
-    <!-- Stats -->
-    <section class="stats" aria-label="{{NAME}} at a glance">
-      <div class="container stats__grid">
-        <div class="stat reveal"><div class="stat__num">0<small> bytes</small></div><p>of audio or transcript leave the Mac. Enforced by the OS sandbox and recorded in a signed receipt.</p></div>
-        <div class="stat reveal"><div class="stat__num">100<small>%</small></div><p>of speech recognition and summarization runs on-device.</p></div>
-        <div class="stat reveal"><div class="stat__num">~10<small> sec</small></div><p>from end of call to a structured, code-named deal memo.</p></div>
-        <div class="stat reveal"><div class="stat__num">AES-256</div><p>GCM encryption on every buffer, with ephemeral keys held in RAM.</p></div>
-      </div>
-    </section>
-
-    <!-- Problem -->
-    <section class="section" id="privilege">
-      <div class="container section-head reveal">
-        <h2 class="headline">Every cloud notetaker is a witness you didn’t invite.</h2>
-        <p class="lede lede--muted">Sending a privileged conversation through a third-party AI service can put a vendor inside the communication loop. Storing the verbatim transcript creates a permanent record to be subpoenaed. {{NAME}} is designed to reduce both risks.</p>
-      </div>
-      <div class="container cards cards--2">
-        <article class="card reveal">
-          <h3>Third-party privilege waiver</h3>
-          <p>Routing client conversations through cloud LLM APIs invites opposing counsel to challenge privilege. With {{NAME}}, no third-party AI service is in the loop. The model, the audio, and the memo stay on your Mac.</p>
-        </article>
-        <article class="card reveal">
-          <h3>Discoverable verbatim transcripts</h3>
-          <p>Tentative negotiating positions and off-the-cuff remarks shouldn’t live in a database forever. {{NAME}} keeps the transcript in volatile memory only, then overwrites it when you approve the memo.</p>
-        </article>
-      </div>
-    </section>
-
-    <!-- How it works -->
-    <section class="section section--alt" id="how">
-      <div class="container section-head reveal">
-        <h2 class="headline">From call to memo in about ten seconds.</h2>
-        <p class="lede lede--muted">You end up with the memo and nothing else.</p>
-      </div>
-      <div class="container steps">
-        <article class="step reveal">
-          <div class="step__index" aria-hidden="true">1</div>
-          <h3>Capture, without a bot.</h3>
-          <p>{{NAME}} taps the macOS audio system directly. No virtual drivers, no meeting bot joining the call, and no recurring screen-recording prompts.</p>
-        </article>
-        <article class="step reveal">
-          <div class="step__index" aria-hidden="true">2</div>
-          <h3>Draft on the Neural Engine.</h3>
-          <p>Whisper transcribes. A compact language model structures the deal memo. Client names are masked to your code-name dictionary as the text is written.</p>
-        </article>
-        <article class="step reveal">
-          <div class="step__index" aria-hidden="true">3</div>
-          <h3>Approve and shred.</h3>
-          <p>You review the memo. One click overwrites the verbatim transcript in memory and issues a signed receipt recording that no internet connection was observed and the session process exited.</p>
-        </article>
-      </div>
-    </section>
-
-    <!-- Security / bento -->
-    <section class="section" id="security">
-      <div class="container section-head reveal">
-        <h2 class="headline">Your CISO can verify all of it.</h2>
-        <p class="lede lede--muted">Here is what the Mac does, and how to check it.</p>
-        <a class="link" href="/security/">Read the security brief</a>
-      </div>
-      <div class="container bento">
-        <article class="tile tile--wide tile--dark reveal">
-          <div class="tile__text">
-            <h3>A signed receipt for every session.</h3>
-            <p>After each call, the Mac’s Secure Enclave signs a Zero-Egress Attestation Receipt with a hardware-held P-256 key. Auditors can verify it themselves instead of taking a policy PDF on faith.</p>
+    <section class="section" id="receipt">
+      <div class="container">
+        <div class="section-head">
+          <h2 class="headline">A signed receipt for every session.</h2>
+          <p class="lede lede--muted">Your security team can verify it.</p>
+        </div>
+        <div class="panels panels--receipt">
+          <div class="panel--reading">
+            <p class="reading" aria-hidden="true">0</p>
+            <div>
+              <p class="reading__cap">internet sockets observed</p>
+              <p>macOS refuses the session’s sockets. Every receipt records it.</p>
+            </div>
           </div>
-          <pre class="receipt mono" aria-label="Example attestation receipt"><span class="k">session</span>      <span class="v">9F2C-41AE-B7D0</span>
-<span class="k">inference</span>    <span class="v">on-device, ANE</span>
-<span class="k">internet_sockets</span> <span class="v ok">0</span>
-<span class="k">shredded_at</span>  <span class="v">2026-11-06T14:22:09Z</span>
-<span class="k">signature</span>    <span class="v">P-256 · Secure Enclave</span></pre>
-        </article>
-        <article class="tile reveal">
-          <h3>Locked in physical RAM</h3>
-          <p>Audio and transcripts are pinned with <code>mlock</code> and encrypted in memory, so the vault is never paged to disk. If the Mac sleeps, the vault is zeroed first.</p>
-        </article>
-        <article class="tile reveal">
-          <h3>Numbers that check out</h3>
-          <p>Every currency figure, percentage, and date in the memo is matched against the transcript. Anything that can’t be verified is flagged in amber before you approve.</p>
-        </article>
-        <article class="tile reveal">
-          <h3>Code names, automatically</h3>
-          <p>Deal Rooms carry a code-name dictionary, synced end-to-end encrypted. Client and counterparty names are masked in the memo from the first draft.</p>
-        </article>
-        <article class="tile reveal">
-          <h3>Sleep-safe</h3>
-          <p>If the lid closes mid-review, a sleep hook zeroes the vault and ends the session.</p>
-        </article>
-        <article class="tile tile--wide reveal">
-          <div class="tile__text">
-            <h3>An AI stack you can put in front of a bank’s security review.</h3>
-            <p>Whisper, Silero VAD and Microsoft Phi-3.5-Mini. US-origin models under MIT licenses, verified against a signed manifest or pre-staged by your IT team, with a full software bill of materials.</p>
-          </div>
-          <ul class="chips" aria-label="Model stack">
-            <li>Whisper</li><li>Silero VAD</li><li>Phi-3.5-Mini</li><li>MIT licensed</li><li>Signed manifests</li>
-          </ul>
-        </article>
-        <article class="tile reveal">
-          <h3>Isolated by design</h3>
-          <p>Capture and inference run in a short-lived process with no network access. It’s terminated the moment the transcript is shredded.</p>
-        </article>
+          <pre class="receipt measured" aria-label="Example attestation receipt, values illustrative"><span class="k">session_id</span>                 <span class="v">9f2c41ae-…</span>
+<span class="k">internet_sockets_observed</span>  <span class="v ok">0</span>
+<span class="k">egress_verdict</span>             <span class="v">none_observed</span>
+<span class="k">memset_zero_verified</span>       <span class="v ok">true</span>
+<span class="k">session_process_exited</span>     <span class="v ok">true</span>
+<span class="k">signer</span>                     <span class="v">secure_enclave</span></pre>
+          <dl class="facts">
+            <div><dt>Vault</dt><dd>AES-256-GCM, key held in pinned memory</dd></div>
+            <div><dt>Signature</dt><dd>P-256, from the Mac’s Secure Enclave</dd></div>
+            <div><dt>Inference</dt><dd>Speech and drafting run on this Mac</dd></div>
+          </dl>
+        </div>
       </div>
     </section>
 
-    <!-- Enterprise -->
-    <section class="section section--alt" id="enterprise">
+    <section class="section section--alt" id="privilege">
+      <div class="container aside">
+        <div class="section-head">
+          <h2 class="headline">Every cloud notetaker is a witness you didn’t invite.</h2>
+          <p class="lede lede--muted">Two risks, removed by design.</p>
+        </div>
+        <div class="panels panels--two">
+          <article>
+            <h3>Third-party privilege waiver</h3>
+            <p>Cloud AI invites a privilege challenge. {{NAME}} has no third-party service in the loop.</p>
+          </article>
+          <article>
+            <h3>Discoverable verbatim transcripts</h3>
+            <p>The transcript lives in memory only, and is overwritten when you approve the memo.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="how">
+      <div class="container aside">
+        <div class="section-head">
+          <h2 class="headline">From call to memo, without leaving the Mac.</h2>
+        </div>
+        <ol class="trail">
+          <li>
+            <span class="trail__n measured">01</span>
+            <h3>Capture, without a bot.</h3>
+            <p>No virtual drivers, no bot joining the call.</p>
+          </li>
+          <li>
+            <span class="trail__n measured">02</span>
+            <h3>Draft on your Mac.</h3>
+            <p>Transcribed and structured into a memo, with client names masked.</p>
+          </li>
+          <li>
+            <span class="trail__n measured">03</span>
+            <h3>Approve and shred.</h3>
+            <p>Approve the memo. The transcript is overwritten and a signed receipt is issued.</p>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <section class="section section--alt" id="security">
+      <div class="container">
+        <div class="section-head">
+          <h2 class="headline">Your CISO can verify all of it.</h2>
+          <p class="lede lede--muted">Here is how to check it.</p>
+          <a class="link" href="/security/">Read the security brief</a>
+        </div>
+        <div class="panels panels--grid">
+          <article class="span-2">
+            <h3>Numbers that check out</h3>
+            <p>Every figure in the memo is matched to the transcript. Anything unmatched is flagged.</p>
+            <dl class="diff measured" aria-label="Example of figure checking">
+              <div><dt>Earn-out</dt><dd>$42.5M</dd><span class="tag tag--ok">matched</span></div>
+              <div><dt>Escrow</dt><dd>15%</dd><span class="tag tag--open">verify figure</span></div>
+            </dl>
+          </article>
+          <article>
+            <h3>Locked in physical RAM</h3>
+            <p>Pinned with <code>mlock</code> and encrypted, so nothing reaches swap.</p>
+            <dl class="diff measured" aria-label="Vault properties">
+              <div><dt>Encryption</dt><dd>AES-256-GCM</dd></div>
+              <div><dt>Memory</dt><dd>pinned</dd></div>
+            </dl>
+          </article>
+          <article>
+            <h3>Code names, automatically</h3>
+            <p>Masked from the first draft, from a dictionary your team shares.</p>
+            <p class="swap measured"><s>Halvorsen</s> <b>Project Falcon</b></p>
+          </article>
+          <article>
+            <h3>Isolated by design</h3>
+            <p>A short-lived process with no network access.</p>
+            <dl class="diff measured" aria-label="Session process">
+              <div><dt>Network</dt><dd>no entitlement</dd></div>
+              <div><dt>Lifetime</dt><dd>ends at shred</dd></div>
+            </dl>
+          </article>
+          <article>
+            <h3>Sleep-safe</h3>
+            <p>Closing the lid zeroes the vault.</p>
+            <dl class="diff measured" aria-label="On sleep">
+              <div><dt>On sleep</dt><dd>vault zeroed</dd></div>
+              <div><dt>Session</dt><dd>ended</dd></div>
+            </dl>
+          </article>
+          <article class="span-3 stack">
+            <div>
+              <h3>Models your security review can read.</h3>
+              <p>Permissive licenses only, pinned by hash, with a software bill of materials.</p>
+            </div>
+            <ul class="chips" aria-label="Model stack">
+              <li>Whisper</li><li>Silero VAD</li><li>ECAPA-TDNN</li><li>Phi-3.5-Mini</li><li>MIT or Apache-2.0</li><li>Signed manifests</li>
+            </ul>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="enterprise">
       <div class="container split">
-        <div class="split__copy reveal">
+        <div>
           <h2 class="headline">Built to deploy like the rest of your Mac fleet.</h2>
-          <p class="lede lede--muted">Pilots install from an offline kit with models pre-staged for firewalled networks. Notarized installers for Jamf, Kandji, and Intune are in progress.</p>
+          <p class="lede lede--muted">Installs from an offline kit, with models pre-staged for firewalled networks.</p>
           <ul class="ticks">
-            <li>Models pre-staged from the offline kit or your own tooling, with no dependence on public model hosts.</li>
-            <li>Auto-shred countdown set once per organization and enforced everywhere.</li>
-            <li>Okta or Entra sign-in, so leavers lose access automatically.</li>
-            <li>Shared Deal Room code-name dictionaries.</li>
-            <li>Attestation receipts retained for compliance audits.</li>
-            <li>Every admin action logged in a tamper-evident record.</li>
-            <li>Audit exports in JSON, CSV, or signed PDF.</li>
+            <li>One auto-shred timeout for the whole organization.</li>
+            <li>Tamper-evident audit log, exportable as JSON, CSV or signed PDF.</li>
           </ul>
         </div>
-        <div class="split__art reveal">
+        <div class="planes">
           <div class="plane plane--local">
             <div class="plane__tag">On the Mac</div>
             <b>Data &amp; inference plane</b>
-            <span>Audio, transcript, memo drafting</span>
+            <span>Audio, transcript, memo</span>
           </div>
           <div class="plane__gap" aria-hidden="true"><span>no audio. no text. ever.</span></div>
           <div class="plane plane--cloud">
             <div class="plane__tag">Control plane</div>
             <b>Seats, policy &amp; receipts</b>
-            <span>Directory sync, policy, attestations only</span>
+            <span>Policy and receipts only</span>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- Specs -->
-    <section class="section" id="specs">
-      <div class="container narrow reveal">
+    <section class="section section--alt" id="specs">
+      <div class="container aside">
         <h2 class="headline">Made for Apple silicon.</h2>
-      </div>
-      <div class="container narrow">
-        <div class="specs reveal" role="table" aria-label="Hardware requirements">
-          <div class="specs__row specs__head" role="row"><span role="columnheader"></span><span role="columnheader">Minimum</span><span role="columnheader">Recommended</span></div>
-          <div class="specs__row" role="row"><span role="rowheader">Chip</span><span role="cell">Apple M1</span><span role="cell">M3 Pro or M4</span></div>
-          <div class="specs__row" role="row"><span role="rowheader">Memory</span><span role="cell">8 GB unified</span><span role="cell">16 GB unified</span></div>
-          <div class="specs__row" role="row"><span role="rowheader">macOS</span><span role="cell">14.2 Sonoma</span><span role="cell">15.1 Sequoia or later</span></div>
-          <div class="specs__row" role="row"><span role="rowheader">Storage</span><span role="cell">100 MB to start</span><span role="cell">3 GB for the full engine</span></div>
+        <div>
+        <div class="specs" role="table" aria-label="Requirements">
+          <div class="specs__row" role="row"><span role="rowheader">Chip</span><span role="cell">Apple silicon</span></div>
+          <div class="specs__row" role="row"><span role="rowheader">macOS</span><span role="cell">14.2 Sonoma or later</span></div>
+          <div class="specs__row" role="row"><span role="rowheader">Memory</span><span role="cell">16 GB recommended</span></div>
+          <div class="specs__row" role="row"><span role="rowheader">Storage</span><span role="cell">About 3 GB for the speech, voice and memo models</span></div>
         </div>
-        <p class="fine">{{NAME}} is ready to record within seconds of install using a bundled speech model. The full intelligence pack downloads in the background, or is pre-staged by your IT team.</p>
+        <p class="fine">Models download after install, or your IT team pre-stages them.</p>
+        </div>
       </div>
     </section>
 
-    <!-- FAQ -->
-    <section class="section section--alt" id="faq">
-      <div class="container narrow">
-        <h2 class="headline reveal">Common questions</h2>
-        <div class="faq reveal">
-          <details><summary>Does {{NAME}} ever send audio or transcripts to a server?</summary><p>No. Capture, transcription, and memo generation all happen on your Mac. The cloud control plane handles seats, policy, and signed receipts only, and never receives audio or transcript text.</p></details>
-          <details><summary>Does a bot join my meetings?</summary><p>No. {{NAME}} captures audio at the system level, so there’s nothing to admit to the call and nothing for other participants to see.</p></details>
-          <details><summary>What happens to the transcript?</summary><p>It lives in encrypted, pinned memory only. When you approve the memo, the buffer is overwritten. If the countdown expires first, your organization’s policy decides whether the draft is shredded or kept for later review.</p></details>
-          <details><summary>Can I trust the numbers in the memo?</summary><p>Every figure is checked against the transcript. Any number that can’t be matched is flagged as a figure to verify, so a human confirms it before approval.</p></details>
-          <details><summary>Which Macs are supported?</summary><p>Any Mac with Apple silicon (M1 or later) running macOS 14.2 or newer.</p></details>
-        </div>
-        <p class="reveal"><a class="link" href="/faq/">See all questions</a></p>
-      </div>
-    </section>
-
-    <!-- CTA -->
     <section class="cta" id="access">
-      <div class="container section-head reveal">
+      <div class="container cta__grid">
+        <div class="section-head">
         <h2 class="headline">Keep the memo.<br>Shred the rest.</h2>
-        <p class="lede lede--muted">Built for M&amp;A, litigation, and deal teams. Request access to arrange a walkthrough with your security team.</p>
+        <p class="lede lede--muted">Request access for a walkthrough with your security team.</p>
         <div class="cta-row">
-          <a class="btn" href="mailto:{{EMAIL}}?subject={{NAME_URL}}%20access%20request">Request access</a>
-          <a class="link" href="#security">Review the security model</a>
+          <a class="btn btn--primary" href="mailto:{{EMAIL}}?subject={{NAME_URL}}%20access%20request">Request access</a>
+          <a class="link" href="/faq/">Read the FAQ</a>
         </div>
+        </div>
+        <img class="cta__mark" src="/assets/mark.svg" alt="" width="200" height="200">
       </div>
     </section>
   </main>
 
   <footer class="footer">
     <div class="container">
-      <p class="footnote">Zero-egress applies to meeting audio, transcripts, and generated memos processed by the {{NAME}} macOS client. The {{NAME}} control plane receives account, policy, and attestation metadata only. Attestation receipts demonstrate that no inference traffic left the device during a session; they do not replace your organization’s own legal and compliance review. Mac and Apple silicon are trademarks of Apple Inc. {{NAME}} is not affiliated with or endorsed by Apple.</p>
+      <p class="footnote">Zero egress covers audio, transcripts and memos handled by the {{NAME}} Mac app. The control plane receives account, policy and attestation data only. Receipts do not replace your own legal and compliance review. Mac and Apple silicon are trademarks of Apple Inc.; {{NAME}} is not affiliated with Apple.</p>
       <div class="footer__row">
         <span>© 2026 {{NAME}}</span>
         <a href="/security/">Security brief</a>
